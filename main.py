@@ -30,6 +30,7 @@ def solve_one(grid, w, s, e):
     dep_e = 0
     best = -1
     g = grid
+    wall = WALL  # local bind: avoids a module-global lookup in the hot loop
     while cur_s and cur_e:
         if len(cur_s) <= len(cur_e):
             nxt = []
@@ -38,7 +39,7 @@ def solve_one(grid, w, s, e):
             val = du + 1
             for u in cur_s:
                 v = u - 1
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d < 0:
                         c = du - d - 1
@@ -48,7 +49,7 @@ def solve_one(grid, w, s, e):
                         dist[v] = val
                         ap(v)
                 v = u + 1
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d < 0:
                         c = du - d - 1
@@ -58,7 +59,7 @@ def solve_one(grid, w, s, e):
                         dist[v] = val
                         ap(v)
                 v = u - w
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d < 0:
                         c = du - d - 1
@@ -68,7 +69,7 @@ def solve_one(grid, w, s, e):
                         dist[v] = val
                         ap(v)
                 v = u + w
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d < 0:
                         c = du - d - 1
@@ -88,7 +89,7 @@ def solve_one(grid, w, s, e):
             val = -du - 1
             for u in cur_e:
                 v = u - 1
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d > 0:
                         c = du + d - 1
@@ -98,7 +99,7 @@ def solve_one(grid, w, s, e):
                         dist[v] = val
                         ap(v)
                 v = u + 1
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d > 0:
                         c = du + d - 1
@@ -108,7 +109,7 @@ def solve_one(grid, w, s, e):
                         dist[v] = val
                         ap(v)
                 v = u - w
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d > 0:
                         c = du + d - 1
@@ -118,7 +119,7 @@ def solve_one(grid, w, s, e):
                         dist[v] = val
                         ap(v)
                 v = u + w
-                if g[v] != WALL:
+                if g[v] != wall:
                     d = dist[v]
                     if d > 0:
                         c = du + d - 1
